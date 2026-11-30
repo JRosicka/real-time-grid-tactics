@@ -146,11 +146,16 @@ public class MPCommandManager : AbstractCommandManager {
     
     [ClientRpc]
     private void RpcUpdateInProgressAbilities(GridEntity performer, List<IAbility> updatedInProgressAbilities) {
+        if (performer == null) return;
         DoUpdateInProgressAbilities(performer, updatedInProgressAbilities);
     }
 
     [Command(requiresAuthority = false)]
     private void CmdUpdateInProgressAbilities(GridEntity entity) {
+        if (entity == null) {
+            Debug.Log("This would have thrown an exception due to us trying to update in-progress abilities with a null entity.");
+            return;
+        }
         RpcUpdateInProgressAbilities(entity, entity.InProgressAbilities);
     }
 

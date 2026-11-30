@@ -55,6 +55,7 @@ public class SPCommandManager : AbstractCommandManager {
     }
 
     public override void UpdateInProgressAbilities(GridEntity entity) {
+        if (entity == null) return;
         DoUpdateInProgressAbilities(entity, entity.InProgressAbilities);
     }
 

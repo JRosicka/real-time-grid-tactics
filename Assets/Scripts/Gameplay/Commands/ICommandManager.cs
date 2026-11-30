@@ -34,7 +34,7 @@ public interface ICommandManager {
     void StartPerformingAbility(IAbility ability, bool fromInput);
     void AbilityEffectPerformed(IAbility ability);
     void AbilityFailed(IAbility ability);
-    void UpdateInProgressAbilities(GridEntity entity);
+    void UpdateInProgressAbilities([CanBeNull] GridEntity entity);
     void QueueAbility(IAbility ability, IAbility abilityToDependOn);
     void MarkAbilityTimerExpired(IAbility ability);
     void UpdateUpgradeStatus(UpgradeData data, [CanBeNull] GridEntity performer, GameTeam team, UpgradeStatus newStatus);
