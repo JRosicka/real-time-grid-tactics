@@ -128,16 +128,17 @@ public class AbilityExecutor : MonoBehaviour {
             }
         }
         
+        // Then, apply damage from attacks. Need to do this before updating in progress abilities in case any listeners
+        // get their abilities canceled as a result of being attacked
+        GameManager.Instance.AttackManager.ExecuteDamageApplication();
+        
         // Then, update the in-progress abilities for each client, but only for the entities whose in-progress ability set changed
         _dirtyInProgressAbilityEntities.RemoveAll(e => e == null);
         _dirtyInProgressAbilityEntities.ForEach(e => _commandManager.UpdateInProgressAbilities(e));
         _dirtyInProgressAbilityEntities.Clear();
         
         // NO ABILITY UPDATES PAST THIS POINT
-        
-        // Then, apply damage from attacks
-        GameManager.Instance.AttackManager.ExecuteDamageApplication();
-        
+
         // Then, unregister any marked entities
         foreach (QueuedGridEntityUnregister unregistration in _gridEntitiesToUnRegister) {
             GameManager.Instance.CommandManager.UnRegisterEntity(unregistration.Entity, unregistration.ShowDeathAnimation, unregistration.SelectFriendlyEntityAtLocation);
