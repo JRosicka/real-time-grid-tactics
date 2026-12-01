@@ -702,15 +702,25 @@ namespace Gameplay.Entities {
         
         #endregion
         #region Resource Collection
+
+        private int _collectingResourcesCount;
         
         private void DoCollectResourceAnimation(AbilityTimer abilityTimer) {
             abilityTimer.ExpiredEvent += CollectResourceAbilityCompleted;
             _unitAnimator.Play("CollectResource");
+            _collectingResourcesCount++;
         }
 
-        private void CollectResourceAbilityCompleted(bool canceled) {
+        private async void CollectResourceAbilityCompleted(bool canceled) {
             _unitAnimator.Play("Idle");
             _controlsScale = false;
+
+            // If resource collection started and stopped in very quick succession (same frame?), then the idle animation
+            // might not start correctly when called for some reason. So, manually call it again just in case. 
+            int currentCollectionCount = _collectingResourcesCount;
+            await Task.Delay(TimeSpan.FromSeconds(.2f));
+            if (currentCollectionCount != _collectingResourcesCount) return;
+            _unitAnimator.Play("Idle");
         }
         
         #endregion
