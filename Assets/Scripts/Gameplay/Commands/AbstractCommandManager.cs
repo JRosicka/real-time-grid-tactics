@@ -36,7 +36,7 @@ public abstract class AbstractCommandManager : NetworkBehaviour, ICommandManager
     // Server only
     private List<string> _canceledAbilities = new List<string>();
     // Server only
-    private bool AbilityAlreadyCanceled(IAbility ability) => _canceledAbilities.Contains(ability.UID);
+    public bool AbilityAlreadyCanceled(IAbility ability) => _canceledAbilities.Contains(ability.UID);
 
     protected GridController GridController => GameManager.Instance.GridController;
     private AbilityAssignmentManager AbilityAssignmentManager => GameManager.Instance.AbilityAssignmentManager;

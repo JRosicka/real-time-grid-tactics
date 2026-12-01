@@ -175,6 +175,10 @@ public class AbilityExecutor : MonoBehaviour {
             if (nextAbility == null) {
                 break;
             }
+            if (_commandManager.AbilityAlreadyCanceled(nextAbility)) {
+                // This must have been canceled earlier this update cycle. Just do nothing with this ability. 
+                continue;
+            }
             seenAbilityIDs.Add(nextAbility.UID);
 
             if (abilities.Count >= 20) {

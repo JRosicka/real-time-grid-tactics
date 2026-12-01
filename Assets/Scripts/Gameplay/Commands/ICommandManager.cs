@@ -39,6 +39,7 @@ public interface ICommandManager {
     void MarkAbilityTimerExpired(IAbility ability);
     void UpdateUpgradeStatus(UpgradeData data, [CanBeNull] GridEntity performer, GameTeam team, UpgradeStatus newStatus);
     void MarkUpgradeTimerExpired(UpgradeData upgradeData, GameTeam team);
+    bool AbilityAlreadyCanceled(IAbility ability);
     void CancelAbility(IAbility ability, bool recordForReplay);
     void UpdateNetworkableField(NetworkBehaviour parent, string fieldName, INetworkableFieldValue newValue, string metaData);
     /// <summary>
