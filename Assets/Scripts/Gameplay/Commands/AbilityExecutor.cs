@@ -49,7 +49,7 @@ public class AbilityExecutor : MonoBehaviour {
         _isServer = isServer;
     }
 
-    private void Update() {
+    private void Update() { 
         if (!_initialized) return;
         if (!GameManager.Instance.GameSetupManager.GameRunning) return;
 
@@ -171,13 +171,9 @@ public class AbilityExecutor : MonoBehaviour {
             }
 
             // Pick an ability that matches the type and that we have not already tried to perform this execution
-            IAbility nextAbility = abilities.FirstOrDefault(a => a.ExecutionType == executionType && !seenAbilityIDs.Contains(a.UID));
+            IAbility nextAbility = abilities.FirstOrDefault(a => a.ExecutionType == executionType && !seenAbilityIDs.Contains(a.UID) && !_commandManager.AbilityAlreadyCanceled(a));
             if (nextAbility == null) {
                 break;
-            }
-            if (_commandManager.AbilityAlreadyCanceled(nextAbility)) {
-                // This must have been canceled earlier this update cycle. Just do nothing with this ability. 
-                continue;
             }
             seenAbilityIDs.Add(nextAbility.UID);
 
