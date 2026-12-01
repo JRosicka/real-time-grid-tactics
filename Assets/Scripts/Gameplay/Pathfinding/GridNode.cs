@@ -68,7 +68,7 @@ namespace Gameplay.Pathfinding {
             Walkable = entity.CanPathFindToTile(cellData.Tile) && (ignoreOtherEntities || hidden || PathfinderService.CanEntityEnterCell(cellData.Location, 
                 entity.EntityDataForPathfinding(), entity.Team, forRallying:entity.EntityDataForPathfinding().CanRally));
 
-            List<Vector2Int> locationsWithFriendlyEntities = GameManager.Instance.CommandManager.EntitiesOnGrid.LocationsWithFriendlyEntities(entity.Team);
+            List<Vector2Int> locationsWithFriendlyEntities = GameManager.Instance.CommandManager.EntityCollection.LocationsWithFriendlyEntities(entity.Team);
             foreach (GridData.CellData neighborCell in NeighborCells) {
                 if (locationsWithFriendlyEntities.Contains(neighborCell.Location)) {
                     NeighborsWithFriendlyUnits++;

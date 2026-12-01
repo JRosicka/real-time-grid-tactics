@@ -28,8 +28,7 @@ namespace Gameplay.Entities.Upgrades {
         public void UpgradeFinished() {
             ApplyGlobalEffect();
             if (Data.ApplyToGridEntitiesUponCompletion) {
-                List<GridEntity> allFriendlyEntities = GameManager.Instance.CommandManager.EntitiesOnGrid.ActiveEntitiesForTeam(Team);
-                allFriendlyEntities.ForEach(ApplyUpgrade);
+                FriendlyEntities.ForEach(ApplyUpgrade);
             }
         }
 
@@ -114,6 +113,6 @@ namespace Gameplay.Entities.Upgrades {
         public virtual string GetAttackTooltipMessage(GridEntity attackingEntity) => null;
         public virtual string GetMoveTooltipMessage(GridEntity moveEntity) => null;
 
-        private List<GridEntity> FriendlyEntities => GameManager.Instance.CommandManager.EntitiesOnGrid.ActiveEntitiesForTeam(Team);
+        private List<GridEntity> FriendlyEntities => GameManager.Instance.CommandManager.EntityCollection.AllEntitiesForTeam(Team, true);
     }
 }

@@ -72,7 +72,7 @@ namespace Gameplay.Entities {
             GameManager.Instance.EntitySelectionManager.DeselectTargetableAbility();
 
             // Target the top entity
-            List<GridEntity> entitiesAtLocation = GameManager.Instance.CommandManager.EntitiesOnGrid.EntitiesAtLocation(targetCell)
+            List<GridEntity> entitiesAtLocation = GameManager.Instance.CommandManager.EntityCollection.EntitiesAtLocation(targetCell)
                 ?.Entities
                 ?.OrderByDescending(o => o.Order)
                 .Select(e => e.Entity)

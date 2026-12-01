@@ -21,7 +21,7 @@ namespace Gameplay.Config.Abilities {
         public float BoostAmount;
         
         private GridController GridController => GameManager.Instance.GridController;
-        private GridEntityCollection EntitiesOnGrid => GameManager.Instance.CommandManager.EntitiesOnGrid;
+        private GridEntityCollection EntityCollection => GameManager.Instance.CommandManager.EntityCollection;
 
         public override bool CancelableWhileOnCooldown => true;
         public override bool CancelableWhileInProgress => true;
@@ -65,7 +65,7 @@ namespace Gameplay.Config.Abilities {
 
         public override IAbilityParameters DeserializeParametersFromJson(Dictionary<string, object> json) {
             return new BoostStructureAbilityParameters {
-                Target = GameManager.Instance.CommandManager.EntitiesOnGrid.GetEntityByID((long)json["Target"])
+                Target = GameManager.Instance.CommandManager.EntityCollection.GetEntityByID((long)json["Target"])
             };
         }
 
@@ -126,7 +126,7 @@ namespace Gameplay.Config.Abilities {
 
         [CanBeNull]
         public GridEntity GetBoostableEntity(Vector2Int location, GameTeam team) {
-            List<GridEntity> entitiesAtLocation = EntitiesOnGrid.EntitiesAtLocation(location)?.Entities?.Select(e => e.Entity).ToList() ?? new List<GridEntity>();
+            List<GridEntity> entitiesAtLocation = EntityCollection.EntitiesAtLocation(location)?.Entities?.Select(e => e.Entity).ToList() ?? new List<GridEntity>();
             return entitiesAtLocation.FirstOrDefault(e => e.IsActive() && e.EntityData.IsStructure && e.EntityData.Boostable && e.Team == team);
         }
 

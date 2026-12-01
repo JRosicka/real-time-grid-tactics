@@ -155,7 +155,7 @@ namespace Gameplay.Managers {
         private void PerformRecordedAbility(ReplayData.TimedCommand command) {
             TimedAbilityCommandData data = TimedAbilityCommandData.DeserializeFromJson(command.data);
             IAbilityData abilityData = GameManager.Instance.Configuration.GetAbility(data.abilityType).Content;
-            GridEntity performer = GameManager.Instance.CommandManager.EntitiesOnGrid.GetEntityByID(command.entityID);
+            GridEntity performer = GameManager.Instance.CommandManager.EntityCollection.GetEntityByID(command.entityID);
             if (!performer) {
                 LogError($"Could not find performer for command: {command.entityID}, {command.time}, {command.commandType}, {command.data}");
                 return;
@@ -168,7 +168,7 @@ namespace Gameplay.Managers {
 
         private void PerformRecordedHoldPosition(ReplayData.TimedCommand command) {
             TimedToggleHoldPositionCommandData data = TimedToggleHoldPositionCommandData.DeserializeFromJson(command.data);
-            GridEntity performer = GameManager.Instance.CommandManager.EntitiesOnGrid.GetEntityByID(command.entityID);
+            GridEntity performer = GameManager.Instance.CommandManager.EntityCollection.GetEntityByID(command.entityID);
             if (!performer) {
                 LogError($"Could not find performer for command: {command.entityID}, {command.time}, {command.commandType}, {command.data}");
                 return;
@@ -179,7 +179,7 @@ namespace Gameplay.Managers {
 
         private void PerformRecordedCancelAbility(ReplayData.TimedCommand command) {
             TimedCancelAbilityCommandData data = TimedCancelAbilityCommandData.DeserializeFromJson(command.data);
-            GridEntity performer = GameManager.Instance.CommandManager.EntitiesOnGrid.GetEntityByID(command.entityID);
+            GridEntity performer = GameManager.Instance.CommandManager.EntityCollection.GetEntityByID(command.entityID);
             if (!performer) {
                 LogError($"Could not find performer for command: {command.entityID}, {command.time}, {command.commandType}, {command.data}");
                 return;

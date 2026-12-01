@@ -47,8 +47,8 @@ namespace Gameplay.Config.Abilities {
         }
 
         public override IAbilityParameters DeserializeParametersFromJson(Dictionary<string, object> json) {
-            GridEntity target = GameManager.Instance.CommandManager.EntitiesOnGrid.GetEntityByID((long)json["Target"]);
-            GridEntity reactionTarget = (long)json["ReactionTarget"] == 0 ? null : GameManager.Instance.CommandManager.EntitiesOnGrid.GetEntityByID((long)json["ReactionTarget"]);
+            GridEntity target = GameManager.Instance.CommandManager.EntityCollection.GetEntityByID((long)json["Target"]);
+            GridEntity reactionTarget = (long)json["ReactionTarget"] == 0 ? null : GameManager.Instance.CommandManager.EntityCollection.GetEntityByID((long)json["ReactionTarget"]);
             return new AttackAbilityParameters {
                 Target = target,
                 Destination = ((string)json["Destination"]).ToVector2Int(),

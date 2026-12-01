@@ -24,7 +24,7 @@ namespace Gameplay.Managers {
         public void Initialize() {
             EntityData kingEntityData = GameManager.Instance.Configuration.KingEntityData;
             EntityData amberForgeEntityData = GameManager.Instance.Configuration.AmberForgeEntityData;
-            List<GridEntity> allEntities = GameManager.Instance.CommandManager.EntitiesOnGrid.AllEntities();
+            List<GridEntity> allEntities = GameManager.Instance.CommandManager.EntityCollection.AllEntities();
             _amberForgeEntityAvailability = allEntities.Where(e => e.EntityData == amberForgeEntityData).ToDictionary(e => e, _ => false);
             
             GameTeam localTeam = GameManager.Instance.LocalTeam;

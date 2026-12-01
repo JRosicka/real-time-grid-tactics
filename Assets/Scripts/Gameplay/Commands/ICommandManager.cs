@@ -58,7 +58,7 @@ public interface ICommandManager {
     /// Client-side event for a single entity getting updated in the collection, with the update info
     /// </summary>
     event EntityUpdatedDelegate EntityUpdatedEvent;
-    GridEntityCollection EntitiesOnGrid { get; }
+    GridEntityCollection EntityCollection { get; }
     Transform SpawnBucket { get; }
     AbilityExecutor AbilityExecutor { get; }
 }

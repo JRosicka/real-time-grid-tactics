@@ -52,8 +52,8 @@ public class PlayerOwnedPurchasablesController : NetworkBehaviour {
 
     public List<PurchasableData> OwnedPurchasables {
         get {
-            List<PurchasableData> entityData = GameManager.Instance.CommandManager.EntitiesOnGrid
-                .ActiveEntitiesForTeam(_player.Team).Select(e => e.EntityData).Cast<PurchasableData>().ToList();
+            List<PurchasableData> entityData = GameManager.Instance.CommandManager.EntityCollection
+                .AllEntitiesForTeam(_player.Team, true).Select(e => e.EntityData).Cast<PurchasableData>().ToList();
             return entityData.Concat(Upgrades.GetOwnedUpgradeDatas()).ToList();
         }
     }
@@ -81,7 +81,7 @@ public class PlayerOwnedPurchasablesController : NetworkBehaviour {
                     // Check for requirement adjacency to buildLocation
                     IEnumerable<Vector2Int> viableLocations = CellDistanceLogic.Neighbors(buildLocation.Value);
                     foreach (Vector2Int location in viableLocations) {
-                        List<GridEntity> viableEntities = GameManager.Instance.CommandManager.EntitiesOnGrid.EntitiesAtLocation(location)?.Entities?.Select(e => e.Entity).ToList() ?? new List<GridEntity>();
+                        List<GridEntity> viableEntities = GameManager.Instance.CommandManager.EntityCollection.EntitiesAtLocation(location)?.Entities?.Select(e => e.Entity).ToList() ?? new List<GridEntity>();
                         if (viableEntities.Any(e =>
                                 e.EntityData == requirement.Purchasable ||
                                 e.EntityData == requirement.AlternativePurchasable)) {

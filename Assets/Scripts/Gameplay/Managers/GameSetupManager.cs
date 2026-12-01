@@ -270,7 +270,7 @@ public class GameSetupManager : MonoBehaviour {
     #endregion
 
     private static void PerformOnStartAbilities() {
-        GameManager.CommandManager.EntitiesOnGrid.AllEntities().ForEach(e => 
+        GameManager.CommandManager.EntityCollection.AllEntities().ForEach(e => 
             GameManager.AbilityAssignmentManager.PerformOnStartAbilitiesForEntity(e));
     }
 
@@ -282,7 +282,7 @@ public class GameSetupManager : MonoBehaviour {
             Debug.Log($"-----GAME START ({GameTypeTracker.Instance.MapID})-----");
             DiscordManager.Instance.SetRichPresence("In a Match", MapLoader.MapName, true);
         }
-        if (GameManager.CommandManager.EntitiesOnGrid.Entities.Count == 0) {
+        if (GameManager.CommandManager.EntityCollection.Entities.Count == 0) {
             GameManager.CommandManager.EntityCollectionChangedEvent += DoPerformClientSidePostMapSetupInitialization;
         } else {
             DoPerformClientSidePostMapSetupInitialization();

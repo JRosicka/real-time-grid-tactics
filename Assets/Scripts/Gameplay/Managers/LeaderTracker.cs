@@ -16,7 +16,7 @@ namespace Gameplay.Managers {
         public event Action<GridEntity> LeaderMoved;
 
         public void Initialize(ICommandManager commandManager) {
-            List<GridEntity> leaders = commandManager.EntitiesOnGrid.AllEntities()
+            List<GridEntity> leaders = commandManager.EntityCollection.AllEntities()
                 .Where(e => e.EntityData == GameManager.Instance.Configuration.KingEntityData).ToList();
             foreach (GridEntity leader in leaders) {
                 _leaders[leader] = leader.Location!.Value;

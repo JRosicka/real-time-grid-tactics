@@ -109,14 +109,14 @@ namespace Gameplay.Entities.Abilities {
                 .Select(c => c.Location)
                 .ToList();
             // Only get the top entities - can't attack an entity under another entity
-            List<GridEntity> enemiesInRange = GameManager.Instance.CommandManager.EntitiesOnGrid.ActiveEntitiesForTeam(
-                        attacker.Team.OpponentTeam(), true)
+            List<GridEntity> enemiesInRange = GameManager.Instance.CommandManager.EntityCollection.AllEntitiesForTeam(
+                        attacker.Team.OpponentTeam(), false, true)
                     .Where(e => e.Location != null && cellsInRange.Contains(e.Location.Value))
                     .ToList();
             if (enemiesInRange.Count == 0) {
                 // See if we can target a neutral then
-                enemiesInRange = GameManager.Instance.CommandManager.EntitiesOnGrid.ActiveEntitiesForTeam(
-                        GameTeam.Neutral, true)
+                enemiesInRange = GameManager.Instance.CommandManager.EntityCollection.AllEntitiesForTeam(
+                        GameTeam.Neutral, false, true)
                     .Where(e => e.Location != null && cellsInRange.Contains(e.Location.Value) && e.EntityData.Attackable)
                     .ToList();
             }

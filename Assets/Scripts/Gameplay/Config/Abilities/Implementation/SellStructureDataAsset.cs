@@ -16,7 +16,7 @@ namespace Gameplay.Config.Abilities {
     public class SellStructureAbilityData : AbilityDataBase<NullAbilityParameters> {
         public EntityData Peasant;
         
-        private GridEntityCollection EntitiesOnGrid => GameManager.Instance.CommandManager.EntitiesOnGrid;
+        private GridEntityCollection EntityCollection => GameManager.Instance.CommandManager.EntityCollection;
         
         public override bool CancelableWhileOnCooldown => true;
         public override bool CancelableWhileInProgress => false;
@@ -68,7 +68,7 @@ namespace Gameplay.Config.Abilities {
         public bool OccupiedByOtherEntities(GridEntity performer) {
             if (performer.Location == null) return false;
             
-            List<GridEntity> entitiesAtLocation = EntitiesOnGrid.EntitiesAtLocation(performer.Location.Value).Entities.Select(e => e.Entity).ToList();
+            List<GridEntity> entitiesAtLocation = EntityCollection.EntitiesAtLocation(performer.Location.Value).Entities.Select(e => e.Entity).ToList();
             return entitiesAtLocation.Any(e => e != performer && !e.Tags.Contains(EntityTag.Resource));
         }
     }

@@ -29,19 +29,19 @@ public abstract class AbstractCommandManager : NetworkBehaviour, ICommandManager
     public Transform SpawnBucket { get; protected set; }
     [SerializeField] private AbilityExecutor _abilityExecutor;
     public AbilityExecutor AbilityExecutor => _abilityExecutor;
-    private IDGenerator _entityIDGenerator = new IDGenerator();
+    private readonly IDGenerator _entityIDGenerator = new IDGenerator();
 
     public GridEntity GridEntityPrefab;
     
     // Server only
-    private List<string> _canceledAbilities = new List<string>();
+    private readonly List<string> _canceledAbilities = new List<string>();
     // Server only
     public bool AbilityAlreadyCanceled(IAbility ability) => _canceledAbilities.Contains(ability.UID);
 
     protected GridController GridController => GameManager.Instance.GridController;
     private AbilityAssignmentManager AbilityAssignmentManager => GameManager.Instance.AbilityAssignmentManager;
     
-    private GridEntityCollection _entitiesOnGrid = new GridEntityCollection();
+    private readonly GridEntityCollection _entityCollection = new GridEntityCollection();
 
     public abstract void UpdateUpgradeStatus(UpgradeData data, [CanBeNull] GridEntity performer, GameTeam team, UpgradeStatus newStatus);
     public abstract void MarkUpgradeTimerExpired(UpgradeData upgradeData, GameTeam team);
@@ -65,7 +65,7 @@ public abstract class AbstractCommandManager : NetworkBehaviour, ICommandManager
     /// </summary>
     public event EntityUpdatedDelegate EntityUpdatedEvent;
 
-    public GridEntityCollection EntitiesOnGrid => _entitiesOnGrid;
+    public GridEntityCollection EntityCollection => _entityCollection;
 
     public abstract void Initialize(Transform spawnBucketPrefab, GameManager gameManager, AbilityAssignmentManager abilityAssignmentManager);
     
@@ -88,7 +88,7 @@ public abstract class AbstractCommandManager : NetworkBehaviour, ICommandManager
 
     public void MoveEntityToCell(GridEntity entity, Vector2Int destination) {
         Vector2Int previousLocation = entity.Location!.Value;
-        _entitiesOnGrid.MoveEntity(entity, destination);
+        _entityCollection.MoveEntity(entity, destination);
         // We need to update the entity location first so that EntityCollectionChanged listeners get the updated value for the entity location
         entity.UpdateEntityLocation(destination);
         SyncEntityCollection(entity, GridEntityCollectionUpdate.Move, previousLocation, destination);
@@ -102,7 +102,7 @@ public abstract class AbstractCommandManager : NetworkBehaviour, ICommandManager
         GameManager.Instance.AbilityAssignmentManager.CancelAllAbilities(entity, false);
         
         Vector2Int previousLocation = entity.Location!.Value;
-        _entitiesOnGrid.RemoveEntityFromGrid(entity, true);
+        _entityCollection.RemoveEntityFromGrid(entity, true);
         // We need to update the entity location first so that EntityCollectionChanged listeners get the updated value for the entity location
         entity.UpdateEntityLocation(null);
         SyncEntityCollection(entity, GridEntityCollectionUpdate.RemoveFromGrid, previousLocation, default);
@@ -112,7 +112,7 @@ public abstract class AbstractCommandManager : NetworkBehaviour, ICommandManager
     }
 
     public void PutEntityBackOnGrid(GridEntity entity, Vector2Int destination) {
-        _entitiesOnGrid.PutEntityBackOnGrid(entity, destination);
+        _entityCollection.PutEntityBackOnGrid(entity, destination);
         // We need to update the entity location first so that EntityCollectionChanged listeners get the updated value for the entity location
         entity.UpdateEntityLocation(destination);
         SyncEntityCollection(entity, GridEntityCollectionUpdate.PutBackOnGrid, default, destination);
@@ -124,7 +124,7 @@ public abstract class AbstractCommandManager : NetworkBehaviour, ICommandManager
     }
     
     public GridEntityCollection.PositionedGridEntityCollection GetEntitiesAtCell(Vector2Int location) {
-        return _entitiesOnGrid.EntitiesAtLocation(location);
+        return _entityCollection.EntitiesAtLocation(location);
     }
 
     public abstract void StartPerformingAbility(IAbility ability, bool fromInput);
@@ -197,7 +197,7 @@ public abstract class AbstractCommandManager : NetworkBehaviour, ICommandManager
         if (entity.Registered)
             return;
         
-        _entitiesOnGrid.RegisterEntity(entity, position, data.GetStackOrder(), entityToIgnore);
+        _entityCollection.RegisterEntity(entity, position, data.GetStackOrder(), entityToIgnore);
         entity.Registered = true;
         SyncEntityCollection(entity, GridEntityCollectionUpdate.Register, default, position);
         EntityRegisteredEvent?.Invoke(entity.Team);
@@ -208,7 +208,7 @@ public abstract class AbstractCommandManager : NetworkBehaviour, ICommandManager
         entity.BuildQueue.CancelAllBuilds(GameTeam.Player1);
         entity.BuildQueue.CancelAllBuilds(GameTeam.Player2);
         GameManager.Instance.AbilityAssignmentManager.CancelAllAbilities(entity, false);
-        _entitiesOnGrid.UnRegisterEntity(entity);
+        _entityCollection.UnRegisterEntity(entity);
         SyncEntityCollection(entity, GridEntityCollectionUpdate.Unregister, location ?? default, default);
         EntityUnregisteredEvent?.Invoke(entity.Team);
     }
@@ -339,14 +339,14 @@ public abstract class AbstractCommandManager : NetworkBehaviour, ICommandManager
     protected void DoSendEntityUpdateEvent(GridEntity entity, GridEntityCollectionUpdate updateType, Vector2Int previousLocation, Vector2Int newLocation) {
         if (!NetworkServer.active && NetworkClient.active) {
             // MP but not server, so the entity collection needs updating
-            _entitiesOnGrid.ApplyEntityUpdate(entity, updateType, previousLocation, newLocation);
+            _entityCollection.ApplyEntityUpdate(entity, updateType, previousLocation, newLocation);
         }
         EntityCollectionChangedEvent?.Invoke();
         EntityUpdatedEvent?.Invoke(entity, updateType, previousLocation, newLocation);
     }
     
     /// <summary>
-    /// Reset the reference for <see cref="_entitiesOnGrid"/> to force a sync across clients. Just updating fields in the class
+    /// Reset the reference for <see cref="_entityCollection"/> to force a sync across clients. Just updating fields in the class
     /// is not enough to get the sync to occur. 
     /// </summary>
     private void SyncEntityCollection(GridEntity entity, GridEntityCollectionUpdate updateType, Vector2Int previousLocation, Vector2Int newLocation) {

@@ -81,7 +81,7 @@ namespace Gameplay.Managers {
         /// Update each registered entity with the corresponding IInteractBehavior
         /// </summary>
         private void ToggleControlAllPlayers(bool controlEverything) {
-            foreach (GridEntity entity in GameManager.Instance.CommandManager.EntitiesOnGrid.AllEntities()) {
+            foreach (GridEntity entity in GameManager.Instance.CommandManager.EntityCollection.AllEntities()) {
                 entity.ToggleControlFromCheat(controlEverything);
             }
         }

@@ -252,8 +252,11 @@ namespace Gameplay.Entities {
             return entry?.Location;
         }
 
-        public List<GridEntity> ActiveEntitiesForTeam(GameTeam team, bool justTop = false) {
-            return AllEntities(justTop).Where(e => e.Team == team).ToList();
+        public List<GridEntity> AllEntitiesForTeam(GameTeam team, bool includeOffGrid, bool justTop = false) {
+            List<GridEntity> allEntities = AllEntities(justTop);
+            return !includeOffGrid 
+                ? allEntities.Where(e => e.Team == team).ToList() 
+                : allEntities.Concat(EntitiesOffGrid).Where(e => e.Team == team).ToList();
         }
 
         public List<GridEntity> AllEntities(bool justTop = false, bool includeOffGrid = false) {
@@ -283,8 +286,8 @@ namespace Gameplay.Entities {
                 return entities;
             }
             
-            List<Vector2Int> locationsWithFriendlyEntities = GameManager.Instance.CommandManager.EntitiesOnGrid
-                .ActiveEntitiesForTeam(team)
+            List<Vector2Int> locationsWithFriendlyEntities = GameManager.Instance.CommandManager.EntityCollection
+                .AllEntitiesForTeam(team, false)
                 .Select(e => e.Location)
                 .NotNull()
                 .Select(l => l!.Value)

@@ -24,7 +24,7 @@ namespace Gameplay.Config.Abilities {
         public List<PurchasableDataWithSelectionKey> Buildables;
 
         private GridController GridController => GameManager.Instance.GridController;
-        private GridEntityCollection EntitiesOnGrid => GameManager.Instance.CommandManager.EntitiesOnGrid;
+        private GridEntityCollection EntityCollection => GameManager.Instance.CommandManager.EntityCollection;
         private QueuedStructureBuildsManager QueuedStructureBuildsManager => GameManager.Instance.QueuedStructureBuildsManager;
         private TeamFogOfWarTracker TeamFogOfWarTracker => GameManager.Instance.FogOfWarManager!.GetLocalTeamTracker();
 
@@ -159,7 +159,7 @@ namespace Gameplay.Config.Abilities {
                     continue;
                 }
                 
-                var entities = EntitiesOnGrid.EntitiesAtLocation(viableTarget);
+                var entities = EntityCollection.EntitiesAtLocation(viableTarget);
                 if (entities?.Entities == null) {
                     // No entities there, so it is eligible
                     ret.Add(viableTarget);

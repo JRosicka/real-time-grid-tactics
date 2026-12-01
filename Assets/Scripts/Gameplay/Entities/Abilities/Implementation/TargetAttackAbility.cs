@@ -42,8 +42,8 @@ namespace Gameplay.Entities.Abilities {
         }
 
         protected override (bool, AbilityResult) DoAbilityEffect() {
-            if (!GameManager.Instance.CommandManager.EntitiesOnGrid
-                .ActiveEntitiesForTeam(Performer.Team)
+            if (!GameManager.Instance.CommandManager.EntityCollection
+                .AllEntitiesForTeam(Performer.Team, false)
                 .Contains(Performer)) {
                 // The entity must be in the process of being killed since it is not present in the entities collection
                 UnRegisterTargetListeners(); 

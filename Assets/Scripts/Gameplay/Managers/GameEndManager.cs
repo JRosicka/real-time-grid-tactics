@@ -13,7 +13,7 @@ public class GameEndManager {
     private readonly GameManager _gameManager;
     private bool _gameOver;
     
-    private GridEntityCollection EntityCollection => _gameManager.CommandManager.EntitiesOnGrid;
+    private GridEntityCollection EntityCollection => _gameManager.CommandManager.EntityCollection;
 
     public GameEndManager(GameManager gameManager) {
         _gameManager = gameManager;
@@ -58,7 +58,6 @@ public class GameEndManager {
     }
     
     private bool PlayerHasLost(IGamePlayer player) {
-        return !EntityCollection.ActiveEntitiesForTeam(player.Team).Any(e => e.Tags.Contains(EntityTag.Leader)) 
-               && !EntityCollection.EntitiesOffGrid.Any(e => e.Team == player.Team && e.Tags.Contains(EntityTag.Leader));
+        return !EntityCollection.AllEntitiesForTeam(player.Team, true).Any(e => e.Tags.Contains(EntityTag.Leader));
     }
 }

@@ -44,7 +44,7 @@ namespace Gameplay.Config.Abilities {
 
         public override IAbilityParameters DeserializeParametersFromJson(Dictionary<string, object> json) {
             return new ParadeAbilityParameters {
-                Target = GameManager.Instance.CommandManager.EntitiesOnGrid.GetEntityByID((long)json["Target"])
+                Target = GameManager.Instance.CommandManager.EntityCollection.GetEntityByID((long)json["Target"])
             };
         }
 

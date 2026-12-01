@@ -28,7 +28,7 @@ namespace Gameplay.Managers {
         public Action<List<FoWCell>> FoWUpdated;
         
         // Cached until movement/register/unregister occurs
-        private List<Vector2Int> FriendlyEntityPositions => _commandManager.EntitiesOnGrid.LocationsWithFriendlyEntities(_team);
+        private List<Vector2Int> FriendlyEntityPositions => _commandManager.EntityCollection.LocationsWithFriendlyEntities(_team);
         
         private IEnumerable<Vector2Int> CellsInRange(Vector2Int location) => _gridController.GridData.GetCellsInRange(location, VisionRange).Select(c => c.Location);
         private int VisionRange => (int)_fowSetting;

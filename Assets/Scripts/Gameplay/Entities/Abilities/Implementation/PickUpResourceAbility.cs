@@ -26,7 +26,7 @@ namespace Gameplay.Entities.Abilities {
         protected override (bool, AbilityResult) DoAbilityEffect() {
             if (!Performer || Performer.Location == null) return (false, AbilityResult.Failed);
             
-            GridEntity topEntity = GameManager.Instance.CommandManager.EntitiesOnGrid.EntitiesAtLocation(Performer.Location.Value)?.GetTopEntity()?.Entity;
+            GridEntity topEntity = GameManager.Instance.CommandManager.EntityCollection.EntitiesAtLocation(Performer.Location.Value)?.GetTopEntity()?.Entity;
             if (!topEntity || topEntity == Performer || topEntity.Team == GameTeam.Neutral) return (false, AbilityResult.IncompleteWithoutEffect);
             
             // There is an entity here belonging to a player, so award them the resources

@@ -236,7 +236,7 @@ namespace Gameplay.Config.Abilities {
             
             // Caches and helper function for blocker calculations
             List<GridEntityCollection.PositionedGridEntityCollection> locationsWithEntities = cells
-                .Select(c => CommandManager.EntitiesOnGrid.EntitiesAtLocation(c.Location))
+                .Select(c => CommandManager.EntityCollection.EntitiesAtLocation(c.Location))
                 .Where(p => p != null)
                 .ToList();
             

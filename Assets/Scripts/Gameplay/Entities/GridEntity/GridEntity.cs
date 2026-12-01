@@ -899,7 +899,7 @@ namespace Gameplay.Entities {
                 return 0;
             }
 
-            List<GridEntity> structuresAtLocation = GameManager.Instance.CommandManager.EntitiesOnGrid.EntitiesAtLocation(Location!.Value)?.Entities
+            List<GridEntity> structuresAtLocation = GameManager.Instance.CommandManager.EntityCollection.EntitiesAtLocation(Location!.Value)?.Entities
                 ?.Select(e => e.Entity).Where(e => e.EntityData.IsStructure).ToList() ?? new List<GridEntity>();
             foreach (GridEntity structure in structuresAtLocation) {
                 // Return the damage modifier of any structures whose modifier should be applied to this entity

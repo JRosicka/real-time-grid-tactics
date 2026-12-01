@@ -32,7 +32,7 @@ namespace Gameplay.UI {
         
         public void Initialize() {
             if (_listenForEntityUpdates) {
-                GameManager.Instance.CommandManager.EntitiesOnGrid.EntityUpdatedEvent += OnTileUpdated;
+                GameManager.Instance.CommandManager.EntityCollection.EntityUpdatedEvent += OnTileUpdated;
             }
         }
 

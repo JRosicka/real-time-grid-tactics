@@ -27,7 +27,7 @@ namespace Gameplay.Config.Abilities {
         public override bool ManuallyCancelable => true;
         public override bool Targeted => true;
         
-        private GridEntityCollection EntitiesOnGrid => GameManager.Instance.CommandManager.EntitiesOnGrid;
+        private GridEntityCollection EntityCollection => GameManager.Instance.CommandManager.EntityCollection;
 
         public override void SelectAbility(GridEntity selector, object selectData) {
             GameManager.Instance.EntitySelectionManager.SelectTargetableAbility(this, selector.Team, null);
@@ -62,7 +62,7 @@ namespace Gameplay.Config.Abilities {
 
         public override IAbilityParameters DeserializeParametersFromJson(Dictionary<string, object> json) {
             return new CollectResourceAbilityParameters() {
-                Target = GameManager.Instance.CommandManager.EntitiesOnGrid.GetEntityByID((long)json["Target"])
+                Target = GameManager.Instance.CommandManager.EntityCollection.GetEntityByID((long)json["Target"])
             };
         }
 
@@ -105,7 +105,7 @@ namespace Gameplay.Config.Abilities {
         public List<MouseClick> DefaultAllowableClicks => new() { MouseClick.Left };
 
         private GridEntity GetCollectibleResourceAtLocation(Vector2Int cellPosition) {
-            return EntitiesOnGrid.EntitiesAtLocation(cellPosition)?.Entities.Select(o => o.Entity)
+            return EntityCollection.EntitiesAtLocation(cellPosition)?.Entities.Select(o => o.Entity)
                 .FirstOrDefault(e => CollectableResourceEntities.Contains(e.EntityData));
         }
     }

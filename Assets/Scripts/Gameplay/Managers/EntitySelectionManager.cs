@@ -206,7 +206,7 @@ public class EntitySelectionManager {
 
     private void UpdateSelectedEntity() {
         if (SelectedEntity == null) return;
-        if (!_gameManager.CommandManager.EntitiesOnGrid.IsEntityOnGrid(SelectedEntity)) return;
+        if (!_gameManager.CommandManager.EntityCollection.IsEntityOnGrid(SelectedEntity)) return;
         // Update the path if necessary
         TryVisualizePath(null, SelectedEntity.TargetLocationLogic.Value, null);
 
@@ -327,7 +327,7 @@ public class EntitySelectionManager {
 
     private void TryVisualizePath(INetworkableFieldValue oldValue, INetworkableFieldValue newValue, object metadata) {
         if (SelectedEntity == null) return;
-        if (!_gameManager.CommandManager.EntitiesOnGrid.IsEntityOnGrid(SelectedEntity)) return; // May be in the middle of getting unregistered
+        if (!_gameManager.CommandManager.EntityCollection.IsEntityOnGrid(SelectedEntity)) return; // May be in the middle of getting unregistered
         if (!SelectedEntity.CanMoveOrRally && !SelectedEntity.TargetLocationLogicValue.CanRally) return;
         if (SelectedEntity.InteractBehavior is not { AllowedToSeeMiscInfo: true }) return;
         
