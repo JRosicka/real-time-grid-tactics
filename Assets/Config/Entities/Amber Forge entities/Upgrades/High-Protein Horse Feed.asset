@@ -15,7 +15,7 @@ MonoBehaviour:
   ID: High-Protein Horse Feed
   ShortDescription: Range + damage upgrade for the charge ability, unlocks Knights.
   Description: Adds +1 range and +4 attack damage to the cavalry charge ability,
-    and enables charging through friendly units. Requires a stable.
+    and enables charging through friendly units. Unlocks Knights. Requires a stable.
   Cost:
   - Type: 2
     Amount: 50

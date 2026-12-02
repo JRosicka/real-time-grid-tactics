@@ -33,7 +33,7 @@ MonoBehaviour:
   AttackSFX: {fileID: 11400000, guid: 63aa7d493c6e045ce9a0c3bad0611a78, type: 2}
   AudioPlacementPrefix: Pikeman
   EntityFinishedBuildingSFX: {fileID: 0}
-  HP: 48
+  HP: 40
   ArmorBonus: 0
   Range: 1
   Damage: 5

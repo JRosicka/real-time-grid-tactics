@@ -18,9 +18,9 @@ MonoBehaviour:
     mode to attack. Travels much faster on roads.
   Cost:
   - Type: 1
-    Amount: 125
+    Amount: 100
   - Type: 2
-    Amount: 125
+    Amount: 100
   Requirements: []
   BuildTime: 50
   BuildsImmediately: 0

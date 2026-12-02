@@ -18,7 +18,7 @@ MonoBehaviour:
     bonus to Wagons.
   Cost:
   - Type: 2
-    Amount: 25
+    Amount: 50
   Requirements:
   - Purchasable: {fileID: 11400000, guid: da18b7c42637384459734cbbec9ef5b0, type: 2}
     AlternativePurchasable: {fileID: 0}

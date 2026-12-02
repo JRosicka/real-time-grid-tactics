@@ -18,9 +18,9 @@ MonoBehaviour:
     to a friendly Lumber Mill.
   Cost:
   - Type: 1
-    Amount: 75
-  - Type: 2
     Amount: 50
+  - Type: 2
+    Amount: 25
   Requirements:
   - Purchasable: {fileID: 11400000, guid: 76f8875c62c05594eb3f5846997423bf, type: 2}
     AlternativePurchasable: {fileID: 0}
