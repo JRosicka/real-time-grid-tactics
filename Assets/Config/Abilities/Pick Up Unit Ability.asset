@@ -28,13 +28,13 @@ MonoBehaviour:
     _channel: {fileID: 11400000, guid: a2bb18c2ded749a4e902028c24c166d0, type: 2}
     _channelBlockers:
     - {fileID: 11400000, guid: a2bb18c2ded749a4e902028c24c166d0, type: 2}
-    _slotLocation: 1
+    _slotLocation: 0
     _performOnStart: 0
     _cooldownOnStart: 0
     _repeatWhenCooldownFinishes: 0
     _animateWhenCooldownComplete: 0
-    _selectable: 1
-    _selectableWhenBlocked: 1
+    _selectable: 0
+    _selectableWhenBlocked: 0
     _autoSelect: 0
     _selectableForAllPlayers: 0
     _appearsInBuildMenu: 0

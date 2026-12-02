@@ -16,7 +16,7 @@ MonoBehaviour:
     _contentResourceID: Drop Off Unit Ability
     _id: Drop Off
     _description: Drop off a carried unit.
-    _icon: {fileID: 21300000, guid: 402bbcd3976d1db4a84cca1b1207cd23, type: 3}
+    _icon: {fileID: 21300000, guid: 3f4a3808cfcee524ea423ee5755eea6a, type: 3}
     _iconScaleInSelectionInterface: 1
     _overrideIconForGrid: {fileID: 0}
     _flipGridIcon: 0
@@ -28,7 +28,7 @@ MonoBehaviour:
     _channel: {fileID: 11400000, guid: 34e49ddc4511a404c9f63aec4466a3a5, type: 2}
     _channelBlockers:
     - {fileID: 11400000, guid: 34e49ddc4511a404c9f63aec4466a3a5, type: 2}
-    _slotLocation: 2
+    _slotLocation: 1
     _performOnStart: 0
     _cooldownOnStart: 0
     _repeatWhenCooldownFinishes: 0
