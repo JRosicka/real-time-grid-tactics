@@ -23,7 +23,7 @@ namespace Gameplay.Config.Abilities {
 
         public override void SelectAbility(GridEntity selector, object selectData) {
             GridEntity carriedEntity = selectData == null 
-                ? selector.CarriedEntities.FirstOrDefault() 
+                ? selector.CarriedEntities.LastOrDefault() 
                 : (GridEntity)selectData;
             GameManager.Instance.EntitySelectionManager.SelectTargetableAbility(this, selector.Team, carriedEntity);
         }
