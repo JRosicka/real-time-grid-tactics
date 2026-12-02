@@ -23,14 +23,14 @@ namespace Gameplay.Entities.DeathAction {
             
             // Try to place on the dying entity's location
             if (EntityPickUpLogic.TryDropOff(dyingEntity, carriedEntity, dyingEntity.Location!.Value, true, false)) {
-                carriedEntity.View.DoGenericDroppedOffAnimation(dyingEntity.Location!.Value, dyingEntity.Location!.Value);
+                carriedEntity.ShowDropOffAnimation(dyingEntity.Location!.Value, dyingEntity.Location!.Value);
                 return;
             }
             
             // Otherwise try to place on some adjacent space
             foreach (Vector2Int adjacentCell in GameManager.Instance.GridController.GridData.GetAdjacentCells(dyingEntity.Location!.Value).Select(c => c.Location)) {
                 if (EntityPickUpLogic.TryDropOff(dyingEntity, carriedEntity, adjacentCell, false, false)) {
-                    carriedEntity.View.DoGenericDroppedOffAnimation(dyingEntity.Location!.Value, adjacentCell);
+                    carriedEntity.ShowDropOffAnimation(dyingEntity.Location!.Value, adjacentCell);
                     return;
                 }
             }

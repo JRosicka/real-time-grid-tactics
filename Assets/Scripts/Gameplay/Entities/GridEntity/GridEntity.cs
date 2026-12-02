@@ -1011,6 +1011,28 @@ namespace Gameplay.Entities {
             CommandManager?.DestroyEntity(this);
         }
         
+        public void ShowDropOffAnimation(Vector2Int carrierLocation, Vector2Int dropOffLocation) {
+            if (!GameTypeTracker.Instance.GameIsNetworked) {
+                // SP
+                DoShowDropOffAnimation(carrierLocation, dropOffLocation);
+            } else if (GameTypeTracker.Instance.HostForNetworkedGame) {
+                // MP server. Show the animation locally and also make the RPC to show on clients. 
+                DoShowDropOffAnimation(carrierLocation, dropOffLocation); 
+                RpcShowDropOffAnimation(carrierLocation, dropOffLocation);
+            }
+            // Else MP client, do nothing
+        }
+
+        [ClientRpc]
+        private void RpcShowDropOffAnimation(Vector2Int carrierLocation, Vector2Int dropOffLocation) {
+            if (GameTypeTracker.Instance.HostForNetworkedGame) return;   // Don't show on the server since it was already shown locally there. 
+            DoShowDropOffAnimation(carrierLocation, dropOffLocation);
+        }
+
+        private void DoShowDropOffAnimation(Vector2Int carrierLocation, Vector2Int dropOffLocation) {
+            View.DoGenericDroppedOffAnimation(carrierLocation, dropOffLocation);
+        }
+        
         #endregion
         #region Fog of war
 
