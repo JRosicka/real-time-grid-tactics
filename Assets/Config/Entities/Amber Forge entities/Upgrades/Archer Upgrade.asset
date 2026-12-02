@@ -15,7 +15,7 @@ MonoBehaviour:
   ID: Swift Step
   ShortDescription: 'Movement speed upgrade for Archers. '
   Description: Archers are no longer slowed by Forests. Archer move cooldown penalty
-    after attacking reduced by 1s.
+    after attacking reduced by 1.25s.
   Cost:
   - Type: 2
     Amount: 50
