@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: Large Food Pickup
   ShortDescription: Awards 50 <sprite name="food">.
-  Description: Awards 50 <sprite name="food"> when collected by a peasant. Collection
+  Description: Awards 50 <sprite name="food"> when collected by a unit. Collection
     takes 10s (30s for delicate units).
   Cost: []
   Requirements: []

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: Smol Food Pickup
   ShortDescription: Awards 25 <sprite name="food">.
-  Description: Awards 25 <sprite name="food"> when collected by a peasant. Collection
+  Description: Awards 25 <sprite name="food"> when collected by a unit. Collection
     takes 5s (15s for delicate units).
   Cost: []
   Requirements: []
