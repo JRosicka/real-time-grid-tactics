@@ -69,7 +69,7 @@ namespace Gameplay.Entities.Abilities {
             int bonusDamage = Data.GetBonusDamage(Performer.Team);
             bool attacked = GameManager.Instance.AttackManager.PerformAttack(Performer, targetEntity, bonusDamage, true);
             if (attacked) {
-                GameManager.Instance.AbilityAssignmentManager.AddAttackTime(Performer, Data.AddedAttackTime);
+                GameManager.Instance.AbilityAssignmentManager.AddAttackTime(Performer, Data.AddedAttackTime, false);
                 AbilityParameters.Attacking = true; 
             }
             PerformFollowUpAttackMove(targetEntity);

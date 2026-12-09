@@ -43,6 +43,7 @@ MonoBehaviour:
   TagsToApplyBonusDamageTo: 08000000
   NormalMoveTime: 2
   AddedMovementTimeFromAttacking: 1.4
+  AddedAttackTimeWhenDroppedOff: 0.4
   PathfindingConfig:
     MoveIconOverride: {fileID: 0}
     AttackIconOverride: {fileID: 0}

@@ -68,6 +68,7 @@ namespace Gameplay.Entities {
             GameManager.Instance.CommandManager.PutEntityBackOnGrid(passenger, location);
 
             passenger.SetTargetLocation(location, null, PathVisualizer.PathType.Move);
+            GameManager.Instance.AbilityAssignmentManager.AddAttackTime(passenger, passenger.EntityData.AddedAttackTimeWhenDroppedOff, false);
             
             return true;
         }

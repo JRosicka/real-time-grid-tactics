@@ -104,7 +104,7 @@ namespace Gameplay.Managers {
             }
             foreach (IAbilityData abilityData in entity.Abilities.Where(a => a.CooldownOnStart)) {
                 IAbility newAbility = abilityData.CreateAbility(abilityData.OnStartParameters, entity, null);
-                AddToAbilityTimer(entity, newAbility, abilityData.CooldownDuration);
+                AddToAbilityTimer(entity, newAbility, abilityData.CooldownDuration, float.MaxValue);
             }
         }
 
@@ -206,7 +206,7 @@ namespace Gameplay.Managers {
                 BlockedByOccupation = false
             }, entity, null);
             
-            AddToAbilityTimer(entity, newAbility, timeToAdd);
+            AddToAbilityTimer(entity, newAbility, timeToAdd, moveAbilityData.CooldownDuration);
         }
         
         /// <summary>
@@ -214,15 +214,16 @@ namespace Gameplay.Managers {
         /// If there is an active cooldown timer, then this amount is added to that timer.
         /// Otherwise, a new cooldown timer is added with this amount.
         /// </summary>
-        public void AddAttackTime(GridEntity entity, float timeToAdd) {
+        public void AddAttackTime(GridEntity entity, float timeToAdd, bool allowPastMax) {
             AttackAbilityData attackAbilityData = entity.GetAbilityData<AttackAbilityData>();
             if (attackAbilityData == null) return;
 
             AttackAbility newAbility = new AttackAbility(attackAbilityData, new AttackAbilityParameters(), entity);
-            AddToAbilityTimer(entity, newAbility, timeToAdd);
+            float maxTotalTime = allowPastMax ? float.MaxValue : attackAbilityData.CooldownDuration;
+            AddToAbilityTimer(entity, newAbility, timeToAdd, maxTotalTime);
         }
         
-        private void AddToAbilityTimer(GridEntity entity, IAbility ability, float timeToAdd) {
+        private void AddToAbilityTimer(GridEntity entity, IAbility ability, float timeToAdd, float maxTotalTime) {
             List<AbilityTimer> activeTimersCopy = new List<AbilityTimer>(entity.ActiveTimers);
             AbilityTimer timer = activeTimersCopy.FirstOrDefault(t => t.Ability.GetType() == ability.GetType());
             if (timer != null) {
@@ -230,6 +231,9 @@ namespace Gameplay.Managers {
                     Debug.LogWarning($"Tried to add {ability.GetType()} cooldown timer time from another ability, but that " +
                                      "timer is expired. Adding new cooldown timer instead. This might not behave correctly.");
                 } else {
+                    // Clamp to what would put the timer at the max
+                    timeToAdd = Mathf.Clamp(timeToAdd, 0, maxTotalTime - timer.TimeRemaining);
+                    
                     // Add this time to the current cooldown timer
                     entity.AddTimeToAbilityTimer(timer.Ability, timeToAdd);
                     return;
