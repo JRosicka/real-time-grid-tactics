@@ -11,7 +11,7 @@ namespace Gameplay.Entities {
 
         private GridEntity _entity;
 
-        private TeamFogOfWarTracker LocalTracker => GameManager.Instance.FogOfWarManager!.GetLocalTeamTracker();
+        private TeamFogOfWarTracker LocalTracker => GameManager.Instance.FogOfWarManager?.GetLocalTeamTracker();
 
         public override void Initialize(GridEntity entity) {
             _entity = entity;
