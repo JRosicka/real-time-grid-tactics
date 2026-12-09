@@ -44,4 +44,4 @@ MonoBehaviour:
   SlowTerrainSpeedModifierIntensity: 0
   AdditionalMovementTimeFromAttacking: -1.25
   MoveTooltipMessage: Not slowed by Forests.<br>Move cooldown penalty after attacking
-    reduced by 0.5s.
+    reduced by 1.25s.
