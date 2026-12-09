@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b29fac6bf452484b8c484e359cd7b422, type: 3}
   m_Name: Wagon Upgrade
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Config.Upgrades.WagonUpgradeData
-  ID: Horse-Drawn Carriages
+  ID: Bigger Wagons
   ShortDescription: Capacity and Armor upgrade for Wagons.
   Description: Enables Wagons to carry 2 normal units or 1 massive unit. +1 Armor
     bonus to Wagons.
@@ -23,11 +23,7 @@ MonoBehaviour:
   - Purchasable: {fileID: 11400000, guid: da18b7c42637384459734cbbec9ef5b0, type: 2}
     AlternativePurchasable: {fileID: 0}
     MustBeAdjacent: 0
-    FailedRequirementExplanation: Requires a Workskhop and a Stable.
-  - Purchasable: {fileID: 11400000, guid: f2089d06c5ba63e40a8078c1636cac5f, type: 2}
-    AlternativePurchasable: {fileID: 0}
-    MustBeAdjacent: 0
-    FailedRequirementExplanation: Requires a Workskhop and a Stable.
+    FailedRequirementExplanation: Requires a Workskhop.
   - Purchasable: {fileID: 11400000, guid: f8a9d9571b0a8324587b160065ca7fce, type: 2}
     AlternativePurchasable: {fileID: 0}
     MustBeAdjacent: 1
