@@ -77,6 +77,7 @@ namespace Gameplay.Entities {
             if (entity == null) return false;
             if (playerTeam != entity.Team) return false;
             if (entity.EntityData.IsStructure) return false;
+            if (entity.SiegeState != SiegeState.Unsieged) return false;
             
             return true;
         }
