@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using Gameplay.Entities;
 using Gameplay.Managers;
 using UnityEngine;
@@ -23,7 +25,7 @@ namespace Gameplay.Grid {
         private bool _active;
         private bool _actuallyActive;
         private string _animationName;
-        private bool _markedForDestruction;
+        private int _hideGeneration;
         
         private GameManager GameManager => GameManager.Instance;
         private TeamFogOfWarTracker FowTracker => GameManager.Instance.FogOfWarManager!.GetLocalTeamTracker();
@@ -63,16 +65,16 @@ namespace Gameplay.Grid {
             transform.eulerAngles = wideTop ? new Vector3(0, 0, 0) : new Vector3(0, 0, 60);
         }
 
-        public void Hide(bool markForDestruction) {
+        public async void Hide(bool markForDestruction) {
             _active = false;
+            int currentHideGeneration = _hideGeneration++;
             UpdateVisibility();
-            if (markForDestruction) {
-                _markedForDestruction = true;
-            }
-        }
 
-        public void HideAnimationFinished() {
-            if (_markedForDestruction) {
+            await Task.Delay(TimeSpan.FromSeconds(.5f));
+
+            if (currentHideGeneration != _hideGeneration) return;
+            
+            if (markForDestruction) {
                 Destroy(gameObject);
             } else {
                 gameObject.SetActive(false);

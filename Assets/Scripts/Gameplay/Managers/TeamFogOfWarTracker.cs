@@ -84,7 +84,7 @@ namespace Gameplay.Managers {
 
         public bool IsLocationHidden(Vector2Int location) {
             if (_cellFoWState.Count == 0) return false;
-            return _cellFoWState[location];
+            return _cellFoWState.GetValueOrDefault(location, true);
         }
         
         public IEnumerable<FoWCell> GetAllCells() {
