@@ -15,6 +15,7 @@ namespace Gameplay.Config.Abilities {
     [Serializable]
     public class SellStructureAbilityData : AbilityDataBase<NullAbilityParameters> {
         public EntityData Peasant;
+        public float RefundProportion;
         
         private GridEntityCollection EntityCollection => GameManager.Instance.CommandManager.EntityCollection;
         
@@ -68,8 +69,8 @@ namespace Gameplay.Config.Abilities {
         public bool OccupiedByOtherEntities(GridEntity performer) {
             if (performer.Location == null) return false;
             
-            List<GridEntity> entitiesAtLocation = EntityCollection.EntitiesAtLocation(performer.Location.Value).Entities.Select(e => e.Entity).ToList();
-            return entitiesAtLocation.Any(e => e != performer && !e.Tags.Contains(EntityTag.Resource));
+            List<GridEntity> entitiesAtLocation = EntityCollection.EntitiesAtLocation(performer.Location.Value)?.Entities.Select(e => e.Entity).ToList();
+            return entitiesAtLocation == null || entitiesAtLocation.Any(e => e != performer && !e.Tags.Contains(EntityTag.Resource));
         }
     }
 }

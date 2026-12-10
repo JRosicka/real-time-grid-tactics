@@ -31,7 +31,7 @@ namespace Gameplay.Entities.Abilities {
             foreach (ResourceAmount resourceAmount in Performer.EntityData.Cost) {
                 if (resourceAmount.Amount > 0) {
                     GameManager.Instance.GetPlayerForTeam(Performer.Team).ResourcesController.Earn(new ResourceAmount {
-                        Amount = resourceAmount.Amount / 2,
+                        Amount = Mathf.RoundToInt(resourceAmount.Amount * Data.RefundProportion),
                         Type = resourceAmount.Type
                     });
                 }
