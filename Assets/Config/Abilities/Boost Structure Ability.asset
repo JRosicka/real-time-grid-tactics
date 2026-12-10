@@ -15,7 +15,7 @@ MonoBehaviour:
   Data:
     _contentResourceID: Boost Structure Ability
     _id: Boost Structure
-    _description: Provide a 35% bonus to production speed and income speed of one
+    _description: Provide a 40% bonus to production speed and income speed of one
       adjacent structure.
     _icon: {fileID: 21300350, guid: 99cbc473450af4147999e9e68398877b, type: 3}
     _iconScaleInSelectionInterface: 1
