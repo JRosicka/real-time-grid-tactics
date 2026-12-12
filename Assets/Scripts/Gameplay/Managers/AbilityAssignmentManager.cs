@@ -206,7 +206,7 @@ namespace Gameplay.Managers {
                 BlockedByOccupation = false
             }, entity, null);
             
-            AddToAbilityTimer(entity, newAbility, timeToAdd, moveAbilityData.CooldownDuration);
+            AddToAbilityTimer(entity, newAbility, timeToAdd, entity.EntityData.NormalMoveTime);
         }
         
         /// <summary>
