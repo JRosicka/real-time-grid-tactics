@@ -35,7 +35,7 @@ MonoBehaviour:
   AttackSFX: {fileID: 11400000, guid: cc83de5b163cdf34095abe98572959bf, type: 2}
   AudioPlacementPrefix: Catapult
   EntityFinishedBuildingSFX: {fileID: 0}
-  HP: 60
+  HP: 50
   ArmorBonus: 0
   Range: 2
   Damage: 20
