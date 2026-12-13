@@ -63,6 +63,8 @@ namespace Gameplay.Entities {
         /// Hidden if either the booster or the target is hidden.
         /// </summary>
         private void TryToggleFoWHiddenState() {
+            if (!this || !_effect) return;
+            
             bool newHidden;
             if (_fowTracker.IsEntityHidden(_booster)) {
                 newHidden = true;

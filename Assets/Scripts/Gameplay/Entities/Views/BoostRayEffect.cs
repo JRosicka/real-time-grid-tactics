@@ -100,6 +100,8 @@ namespace Gameplay.Entities {
 
         [Button]
         public void Initialize(Vector2 targetWorldPosition) {
+            if (!this || !_coreLine || !_glowLine) return;
+            
             _active = true;
             _coreLine.enabled = true;
             _glowLine.enabled = true;
